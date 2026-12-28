@@ -12,40 +12,7 @@ led_4=board.get_pin('d:11:o')
 led_5=board.get_pin('d:12:o')
 
 def led(fingerUp):
-    if fingerUp==[0,0,0,0,0]:
-        led_1.write(0)
-        led_2.write(0)
-        led_3.write(0)
-        led_4.write(0)
-        led_5.write(0)
-
-    elif fingerUp==[0,1,0,0,0]:
-        led_1.write(1)
-        led_2.write(0)
-        led_3.write(0)
-        led_4.write(0)
-        led_5.write(0)
-    elif fingerUp==[0,1,1,0,0]:
-        led_1.write(1)
-        led_2.write(1)
-        led_3.write(0)
-        led_4.write(0)
-        led_5.write(0)    
-    elif fingerUp==[0,1,1,1,0]:
-        led_1.write(1)
-        led_2.write(1)
-        led_3.write(1)
-        led_4.write(0)
-        led_5.write(0)
-    elif fingerUp==[0,1,1,1,1]:
-        led_1.write(1)
-        led_2.write(1)
-        led_3.write(1)
-        led_4.write(1)
-        led_5.write(0)
-    elif fingerUp==[1,1,1,1,1]:
-        led_1.write(1)
-        led_2.write(1)
-        led_3.write(1)
-        led_4.write(1)
-        led_5.write(1)
+    """Light one LED per raised finger, regardless of which fingers are up."""
+    count = sum(bool(finger) for finger in fingerUp)
+    for index, pin in enumerate((led_1, led_2, led_3, led_4, led_5)):
+        pin.write(int(index < count))
